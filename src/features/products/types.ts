@@ -1,0 +1,1 @@
+export interface Product {id:number; sku:string; name:string; category:string; type:string; material:string; style:string; brand:string; price:number; old:number; stock:number; rating:number; img:number; color:string; size:string; tag:string}

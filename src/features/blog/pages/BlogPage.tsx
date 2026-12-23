@@ -1,0 +1,7 @@
+import { PageHeader,Photo } from '@/shared/components'
+import { Button,Card,Modal,Typography } from 'antd'
+import { useState } from 'react'
+const { Title, Text } = Typography
+const required=[{required:true,message:'Vui lòng nhập thông tin'}]
+const articles=[{name:'5 cách chọn sofa cho căn hộ nhỏ',img:0,desc:'Ưu tiên kích thước vừa vặn, màu trung tính và chất liệu dễ chăm sóc. Đặt sofa sát tường để tạo thêm khoảng trống di chuyển.'},{name:'Một phòng ngủ yên bình với phong cách Japandi',img:3,desc:'Bắt đầu với vật liệu tự nhiên, ánh sáng dịu và một bảng màu giản đơn. Chọn giường, tủ và đồ trang trí đồng điệu.'},{name:'Bàn ăn – nơi gắn kết những khoảnh khắc',img:4,desc:'Chọn bàn phù hợp diện tích phòng, đảm bảo đủ khoảng cách cho ghế và ưu tiên độ bền của bề mặt.'}]
+export default function Blog(){const [a,setA]=useState<typeof articles[number]>();return <div className="wrap page-content"><PageHeader title="Cảm hứng sống" desc="Ý tưởng bài trí và chăm sóc không gian."/><div className="product-grid columns-3">{articles.map(r=><Card key={r.name} cover={<Photo img={r.img}/>} hoverable onClick={()=>setA(r)}><Title level={4}>{r.name}</Title><Text type="secondary">{r.desc}</Text><Button type="link" style={{paddingLeft:0}}>Đọc bài viết</Button></Card>)}</div><Modal title={a?.name} open={!!a} onCancel={()=>setA(undefined)} footer={null}>{a&&<><Photo img={a.img}/><p style={{marginTop:15}}>{a.desc}</p></>}</Modal></div>}

@@ -1,0 +1,1 @@
+export function Photo({img,name='Nội thất Mộc Living',className=''}:{img:number;name?:string;className?:string}){return <div role="img" aria-label={name} className={'photo photo-'+(img%6)+' '+className}/>}

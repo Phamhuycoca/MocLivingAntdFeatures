@@ -1,0 +1,16 @@
+import { useShop } from '@/app/providers/ShopProvider'
+import { PageHeader } from '@/shared/components'
+import { makeId,money } from '@/shared/utils/format'
+import { UploadOutlined } from '@ant-design/icons'
+import { App,Button,Card,DatePicker,Form,Input,InputNumber,Select,Steps,Typography,Upload } from 'antd'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+const { Title, Text } = Typography
+const required=[{required:true,message:'Vui lòng nhập thông tin'}]
+export default function Design(){
+ const {db,addRecord}=useShop();const {message}=App.useApp();const nav=useNavigate();const [filename,setFilename]=useState('')
+ return <div className="wrap page-content"><PageHeader title="Thiết kế nội thất" desc="Từ ý tưởng đến không gian sống hoàn thiện."/><div className="service-split"><div><div className="hero-image service-image"/><Title level={2} className="page-title" style={{marginTop:22}}>Hãy kể cho chúng tôi về ngôi nhà của bạn</Title><Text type="secondary">Mộc Living đồng hành trong quá trình tư vấn, lên thiết kế, báo giá, lựa chọn vật liệu, thi công và nghiệm thu.</Text><Steps direction="vertical" current={0} size="small" style={{marginTop:25}} items={['Tư vấn','Khảo sát','Thiết kế 2D/3D','Báo giá','Thi công','Nghiệm thu'].map(title=>({title}))}/></div>
+ <Card title="Đăng ký tư vấn miễn phí"><Form layout="vertical" initialValues={{...db.profile,name:db.profile.name==='Khách hàng'?'':db.profile.name,type:'Căn hộ',style:'Japandi'}} onFinish={v=>{addRecord('designs',{id:makeId('TK'),name:v.name,detail:v.type+' '+v.area+'m² • '+v.style+' • '+money(v.budget)+' • '+(v.note||'')+(v.date?' • Khảo sát '+v.date.format('DD/MM/YYYY'):'')+(filename?' • Tệp: '+filename:''),status:'Chờ tư vấn',mine:true,owner:v.email});message.success('Đã gửi yêu cầu tư vấn');nav('/account/designs')}}>
+ <div className="form-grid"><Form.Item name="name" label="Họ tên" rules={required}><Input/></Form.Item><Form.Item name="phone" label="Điện thoại" rules={required}><Input/></Form.Item><Form.Item name="email" label="Email" rules={[{required:true,type:'email'}]}><Input/></Form.Item><Form.Item name="area" label="Diện tích (m²)" rules={required}><InputNumber min={1} style={{width:'100%'}}/></Form.Item><Form.Item name="type" label="Loại công trình"><Select options={['Căn hộ','Nhà phố','Biệt thự','Văn phòng'].map(value=>({value}))}/></Form.Item><Form.Item name="style" label="Phong cách"><Select options={['Japandi','Modern','Minimalist','Scandinavian'].map(value=>({value}))}/></Form.Item><Form.Item name="budget" label="Ngân sách (VNĐ)" rules={required}><InputNumber min={0} style={{width:'100%'}}/></Form.Item><Form.Item name="date" label="Ngày khảo sát"><DatePicker format="DD/MM/YYYY" style={{width:'100%'}}/></Form.Item></div>
+ <Form.Item label="Hình ảnh hiện trạng / bản vẽ"><Upload maxCount={1} beforeUpload={f=>{setFilename(f.name);return false}} onRemove={()=>{setFilename('')}} accept="image/*,.pdf"><Button icon={<UploadOutlined/>}>Chọn tệp</Button></Upload><Text type="secondary" style={{fontSize:12}}>Demo chỉ lưu tên tệp, không tải lên server.</Text></Form.Item><Form.Item name="note" label="Mô tả yêu cầu"><Input.TextArea rows={4}/></Form.Item><Button type="primary" block htmlType="submit">Gửi yêu cầu tư vấn</Button></Form></Card></div></div>
+}
